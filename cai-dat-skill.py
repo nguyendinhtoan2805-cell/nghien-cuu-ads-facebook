@@ -65,5 +65,14 @@ def main():
     print(f"XONG — đã cài {len(skills)} skill vào {DICH}. Mở lại {'Codex' if DICH == DICH_CODEX else 'Claude'} để nhận skill.")
 
 
+def in_utf8():
+    """Windows: console và ống dẫn mặc định dùng bảng mã cũ (cp1252, cp437...) không có chữ tiếng Việt,
+    in ra là sập UnicodeEncodeError. Ép stdout/stderr về UTF-8 trước khi in."""
+    for s in (sys.stdout, sys.stderr):
+        if hasattr(s, "reconfigure"):
+            s.reconfigure(encoding="utf-8")
+
+
 if __name__ == "__main__":
+    in_utf8()
     main()

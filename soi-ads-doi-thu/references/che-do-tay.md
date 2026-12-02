@@ -28,7 +28,7 @@ Kết quả của `__soiAdsLuu` có `canh_bao` khi còn trang chưa cuộn hết
 ## 3. AI nhận file
 
 1. Người dùng gửi các file `.json` mới **và** các bản chụp cũ của cùng đối thủ (thư mục `du-lieu/` trong dự án) để so lần trước.
-2. Đặt tất cả vào một thư mục, chạy `python3 -I <skill>/scripts/thong-ke.py <thư mục>` như Bước 3 của `SKILL.md`.
+2. Đặt tất cả vào một thư mục, chạy `python3 -I <skill>/scripts/thong-ke.py <thư mục>` như Bước 3 của `SKILL.md` (Windows: `py -I` thay cho `python3 -I`, xem Bước 3).
 3. Kiểm: số dòng mỗi file khớp số người dùng thấy ở Console; `nguon[].con_trang_sau` đều `false`. Có `true` thì ghi "bản chụp thiếu" vào Giới hạn của báo cáo.
 
 ## 4. Chữ đầy đủ và media của ads được chọn

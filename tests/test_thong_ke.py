@@ -149,5 +149,21 @@ class GopFileCungNgay(unittest.TestCase):
         self.assertEqual((len(ban), len(ban[0]["ads"]), len(ban[0]["nguon"])), (1, 1, 1))
 
 
+class BangMaWindows(unittest.TestCase):
+    """Windows: AI chạy script qua ống dẫn, Python ≤3.14 in bằng bảng mã cũ (cp1252) không có chữ tiếng Việt."""
+
+    def test_in_utf8_khi_bang_ma_cu(self):
+        import os, tempfile
+        nha = tempfile.mkdtemp()  # cai-dat-skill.py cài vào ~/.claude/skills: trỏ HOME sang thư mục tạm, không đụng máy thật
+        for script, doi in ((SCRIPT, [str(MAU)]), (GOC / "cai-dat-skill.py", [])):
+            env = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0", HOME=nha, USERPROFILE=nha)
+            r = subprocess.run([sys.executable, str(script), *doi], capture_output=True, env=env)
+            self.assertNotIn(b"UnicodeEncodeError", r.stderr, script.name)
+        out = subprocess.run([sys.executable, str(SCRIPT), str(MAU)], capture_output=True,
+                             env=dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0"))
+        self.assertEqual(out.returncode, 0, out.stderr.decode("utf-8", "replace"))
+        self.assertIn("Ads thắng và đối chứng", out.stdout.decode("utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

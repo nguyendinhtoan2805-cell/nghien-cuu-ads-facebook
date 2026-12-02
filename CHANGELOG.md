@@ -1,5 +1,13 @@
 # Thay đổi
 
+## 3.2.2 · 02/12/2026
+
+Sửa để chạy được trên **Windows** (giả lập, chưa thử máy Windows thật):
+
+- `thong-ke.py`, `boc-loi.py`, `cai-dat-skill.py` luôn in bằng UTF-8. Trước đây Windows dùng Python 3.14 trở xuống, khi AI chạy script (đầu ra qua ống dẫn) thì in chữ tiếng Việt bằng bảng mã cũ cp1252 và sập `UnicodeEncodeError`.
+- SKILL.md: lệnh Python theo máy. Windows gõ `py -I` (hoặc `python -I`), không gõ `python3` vì hay mở Microsoft Store; không có thì `uv run python -I`.
+- README: thêm 2 lỗi Windows vào bảng lỗi hay gặp. Bài kiểm mới giả lập bảng mã cp1252.
+
 ## 3.2.1 · 25/11/2026
 
 Sửa sau lần chạy thử thật trên ChatGPT bản máy tính (tích hợp Chrome):

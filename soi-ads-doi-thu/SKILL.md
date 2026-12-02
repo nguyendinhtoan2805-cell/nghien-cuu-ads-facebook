@@ -5,7 +5,7 @@ description: Soi quảng cáo Facebook của đối thủ qua Thư viện quản
 
 # Soi ads đối thủ
 
-**Phiên bản** 3.2.1 · 25/11/2026 · Chỉ Facebook / Instagram (Thư viện quảng cáo Meta) · Dùng được với Claude, ChatGPT, Codex.
+**Phiên bản** 3.2.2 · 02/12/2026 · Chỉ Facebook / Instagram (Thư viện quảng cáo Meta) · Dùng được với Claude, ChatGPT, Codex.
 
 Skill này là **quy trình chung**. Đối thủ, nơi lưu và luật nội dung của từng thương hiệu nằm trong **hồ sơ theo dõi** của dự án, không nằm trong skill.
 
@@ -51,6 +51,8 @@ Ghi **một file mỗi đối thủ** vào thư mục dữ liệu: `YYYY-MM-DD-<
 ```bash
 python3 -I <thư mục skill>/scripts/thong-ke.py "<thư mục dữ liệu>" [--loc "<regex>"]
 ```
+
+**Lệnh Python theo máy** (dùng cho mọi lệnh `python3 -I` trong skill): Mac, Linux gõ `python3 -I`. **Windows** gõ `py -I` (hoặc `python -I`), không gõ `python3` vì lệnh này hay mở Microsoft Store thay vì chạy. Không có lệnh nào chạy được thì dùng `uv run python -I` (bước cài đã có `uv`). Trên Windows, đường dẫn có dấu cách phải đặt trong ngoặc kép.
 
 Dùng `--loc` khi hồ sơ ghi lọc chữ (fanpage bán nhiều ngành). Script in sẵn: quy mô, định dạng, nền tảng, CTA, nhịp ra ads, tuổi, nhân bản, top 10 theo hạng, **cụm cùng chữ**, **ads thắng và đối chứng**, thay đổi so với lần trước (mới tinh · bật lại · thêm bản · tắt), bảng so độ mạnh.
 

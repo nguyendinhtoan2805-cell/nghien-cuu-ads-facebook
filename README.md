@@ -64,6 +64,8 @@ Tải zip bản mới, giải nén đè lên thư mục cũ (hoặc `git pull`),
 | Claude không nhận skill | Thoát hẳn app (Mac: Cmd+Q) rồi mở lại. Kiểm tra có thư mục `~/.claude/skills/soi-ads-doi-thu` |
 | Thư viện chỉ hiện vài ads, đòi đăng nhập | Đăng nhập Facebook trong đúng trình duyệt Claude đang dùng |
 | Bóc lời thoại chậm lần đầu | Lần đầu tải mô hình nghe (~0,5 GB). Claude sẽ hỏi trước |
+| Windows: gõ `python3` mở ra Microsoft Store | Dùng `py` (hoặc `python`) thay cho `python3`. Skill đã dặn AI làm vậy |
+| Windows: báo `UnicodeEncodeError` | Bản cũ hơn 3.2.2. Tải bản mới rồi chạy lại lệnh cài |
 
 ## Dùng với ChatGPT hoặc Codex
 
